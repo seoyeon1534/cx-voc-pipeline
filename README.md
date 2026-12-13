@@ -8,9 +8,11 @@
 |---|---|---|---|
 | 2026-11-03 ~ 11-09 | 2명 팀 / 내 역할: 프로토타입(UI) 전체 설계·구현, 검증(골드셋 판정·동작 확인과 판정용 도구 제작) | AI허브 「민원(콜센터) 질의-응답 데이터」 금융보험 4개 분야 16,298건 (데이터는 이 레포에 없음) | Python, pandas, kiwipiepy, sentence-transformers, BERTopic(UMAP + HDBSCAN), scikit-learn, Claude Code |
 
-![인텐픽 프로토타입 홈 화면](images/prototype_home.png)
+![인텐픽: 상품과 하려는 일을 고르면(왼쪽) 앱 메뉴 위치와 상담 근거를 안내(오른쪽)](images/intentpick_flow.png)
 
-**📄 [최종 보고서(작성 당시 이름 '금융 길잡이')](reports/최종보고서_금융길잡이_1109.md) · 🎤 [발표자료(PDF, 39장)](reports/발표자료_인텐픽.pdf) · 📊 [데모](https://seoyeon1534.github.io/cx-voc-pipeline/) (GitHub Pages를 켠 뒤에 열림. 로컬에서는 `docs/index.html`을 브라우저로 열기) · 🧪 [트리 테스트 실험 페이지](docs/tree-test.html)**
+*왼쪽: 상품(예금·통장)과 하려는 일(잘못 보낸 돈 돌려받기)을 고른다 → 오른쪽: 앱 메뉴 위치, 비슷한 상담 건수, 연결 근거를 보여 준다*
+
+**📄 [최종 보고서(작성 당시 이름 '금융 길잡이')](reports/최종보고서_금융길잡이_1109.md) · 🎤 [발표자료(PDF, 39장)](reports/발표자료_인텐픽.pdf) · 📊 [데모](https://seoyeon1534.github.io/cx-voc-pipeline/) · 🧪 [트리 테스트 실험 페이지](docs/tree-test.html)**
 
 ## 1. 문제 정의
 
