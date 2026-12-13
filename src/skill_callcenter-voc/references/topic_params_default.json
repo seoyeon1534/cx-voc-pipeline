@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "설명": "토픽 모델(3단계 카테고리별, 4t단계 통합)의 매개변수. 02.분석/_params/topic_params.json 으로 복사되고, 사람이 고친다. 값을 바꾸면 토픽 번호가 바뀌므로 근거 토픽(codebook 사건_근거토픽)을 다시 확인해야 한다. 기본값은 2026-11-05 결과를 만든 값과 같다.",
+  "임베딩": {
+    "model": "jhgan/ko-sroberta-multitask",
+    "text": "first2_customer",
+    "normalize": true,
+    "설명": "text: first_customer(첫 실질 고객 발화) / first2_customer(첫 두 발화) / customer_text(고객 발화 전체). 빈 값이면 customer_text 로 대신한다."
+  },
+  "중복": {
+    "dup_thr": 0.95,
+    "설명": "임베딩 코사인 ≥ dup_thr 인 대화를 거의 중복으로 묶는다 (dup_rep=대표 1건). 토픽 모델 학습에는 전부 쓰고, 라벨링·검토에서 대표만 쓴다."
+  },
+  "UMAP": {
+    "n_neighbors": 15,
+    "n_components": 5,
+    "min_dist": 0.0,
+    "metric": "cosine",
+    "seed": 42,
+    "설명": "BERTopic 기본값과 같다. n_neighbors: 작으면 국소 구조(작은 토픽), 크면 전역 구조. n_components: 군집에 넘길 차원. seed 를 고정해도 실행 환경에 따라 결과가 조금 다를 수 있어 결과를 캐시한다."
+  },
+  "HDBSCAN": {
+    "min_cluster_size": "auto",
+    "auto_divisor": 150,
+    "auto_min": 15,
+    "pooled_min_cluster_size": 30,
+    "min_samples": null,
+    "metric": "euclidean",
+    "cluster_selection_method": "eom",
+    "설명": "auto = max(auto_min, 대화 수 // auto_divisor) (카테고리별 약 26~29). 통합(4t)은 pooled_min_cluster_size. min_samples=null 이면 min_cluster_size 와 같다 (HDBSCAN 기본). eom 은 큰 군집, leaf 는 잘게 나눈 군집."
+  },
+  "단어": {
+    "pos": ["NNG", "NNP", "XR", "SL"],
+    "min_len": 2,
+    "min_df": 2,
+    "user_dict": true,
+    "top_n": 10,
+    "설명": "토픽 대표 단어(c-TF-IDF) 계산용 kiwi 토큰화. pos: 일반명사·고유명사·어근·외국어. user_dict: 데이터의 용어사전·개체명을 kiwi 사용자 사전에 넣는다. 불용어는 s2_explore.STOP. 군집 자체에는 영향이 없다."
+  },
+  "토픽수": {
+    "nr_topics": null,
+    "설명": "null 이면 HDBSCAN 결과 그대로. 'auto' 또는 정수면 BERTopic 이 비슷한 토픽을 합친다."
+  },
+  "실험": {
+    "설명": "sx_sensitivity.py 가 쓰는 변인 목록. 한 번에 하나만 바꾸고(OFAT) 나머지는 위 기준값으로 둔다. seed_반복은 같은 설정을 seed 만 바꿔 돌려 '우연에 의한 변동 폭'을 잰다.",
+    "seed_반복": [42, 1, 2, 3, 4],
+    "변인": {
+      "UMAP.n_neighbors": [5, 10, 15, 30, 50],
+      "UMAP.n_components": [2, 5, 10, 20],
+      "UMAP.min_dist": [0.0, 0.1],
+      "HDBSCAN.min_cluster_size": [15, 20, 30, 45, 60],
+      "HDBSCAN.min_samples": [null, 5, 10],
+      "HDBSCAN.cluster_selection_method": ["eom", "leaf"],
+      "단어.min_df": [1, 2, 5],
+      "임베딩.text": ["first_customer", "first2_customer", "customer_text"],
+      "임베딩.model": ["jhgan/ko-sroberta-multitask", "snunlp/KR-SBERT-V40K-klueNLI-augSTS"]
+    }
+  }
+}

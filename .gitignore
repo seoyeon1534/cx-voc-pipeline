@@ -1,0 +1,45 @@
+# AI Hub 원본 데이터 (재배포 금지 라이선스) - 올리지 않는다
+022.민원*/
+01.데이터/
+*.json.zip
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# 원본 발화가 들어 있는 표 (분야별 대화·발화, 임베딩 캐시)
+utterances.csv
+dialogs.csv
+tokens.csv
+gold_A.csv
+gold_B.csv
+labels_*.jsonl
+label_queue/
+*.npy
+
+# 개인 앱 스크린샷·영상 (계좌 정보 노출 가능)
+*.mp4
+*.mov
+screenshots/
+
+# 작업 도구 메모, 캐시, 비밀값
+CLAUDE.md
+AI_CONTEXT.md
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.env.*
+*credentials*
+*secret*
+*.key
+*.pem
+
+# 원본 파워포인트 (PDF만 공개)
+*.pptx
+
+# OS/에디터
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

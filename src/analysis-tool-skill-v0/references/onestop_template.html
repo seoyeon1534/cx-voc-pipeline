@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>원스톱 센터 — __TITLE__</title>
+<style>
+:root {
+  --bg: #f6f7f9; --surface: #ffffff; --text: #1b1f24; --muted: #5b6470; --line: #e3e6ea;
+  --accent: #2457d6; --accent-soft: #e8eefc; --warn: #a15c00; --warn-soft: #fff3df; --ok: #1f7a4d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111418; --surface: #1a1e24; --text: #e8eaed; --muted: #9aa3ad; --line: #2c323a;
+    --accent: #7ea2ff; --accent-soft: #1f2a44; --warn: #f0b45a; --warn-soft: #3a2c14; --ok: #5cc98f;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111418; --surface: #1a1e24; --text: #e8eaed; --muted: #9aa3ad; --line: #2c323a;
+  --accent: #7ea2ff; --accent-soft: #1f2a44; --warn: #f0b45a; --warn-soft: #3a2c14; --ok: #5cc98f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+.notice { background: var(--warn-soft); color: var(--warn); padding: 10px 16px; font-size: 13px; border-bottom: 1px solid var(--line); }
+.wrap { display: grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 42px); }
+aside { border-right: 1px solid var(--line); background: var(--surface); padding: 16px; overflow-y: auto; max-height: calc(100vh - 42px); position: sticky; top: 0; }
+aside h1 { font-size: 16px; margin: 0 0 4px; }
+aside .sub { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+aside input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; margin-bottom: 10px; }
+.case { display: flex; justify-content: space-between; gap: 8px; width: 100%; text-align: left; padding: 9px 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.case:hover { background: var(--bg); }
+.case[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.case small { color: var(--muted); font-weight: 400; white-space: nowrap; }
+main { padding: 24px clamp(16px, 4vw, 40px); max-width: 860px; }
+.head h2 { margin: 0; font-size: 24px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 20px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); color: var(--muted); }
+section { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+section h3 { margin: 0 0 10px; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+.num { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--surface); font-size: 12px; }
+ul.plain { margin: 0; padding-left: 18px; }
+.cnt { color: var(--muted); font-size: 12px; margin-left: 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.check { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.check:last-child { border-bottom: 0; }
+.check input { margin-top: 5px; width: 16px; height: 16px; accent-color: var(--accent); }
+.tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-left: 6px; }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.cond { background: var(--accent-soft); color: var(--accent); }
+.empty { color: var(--muted); font-size: 14px; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { border: 1px solid var(--accent); background: var(--accent); color: var(--surface); padding: 8px 14px; border-radius: 8px; font: inherit; cursor: pointer; }
+.btn.ghost { background: none; color: var(--accent); }
+.foot { color: var(--muted); font-size: 12px; margin-top: 18px; }
+@media (max-width: 760px) {
+  .wrap { grid-template-columns: 1fr; }
+  aside { position: static; max-height: 260px; border-right: 0; border-bottom: 1px solid var(--line); }
+}
+@media print {
+  aside, .notice, .actions, #sec-cond { display: none; }
+  .wrap { display: block; }
+  section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="notice">상담 대화 데이터에서 자동으로 뽑은 프로토타입입니다. 서류 목록은 금융사 공식 안내·약관으로 확인한 뒤 사용하세요. ‘검증 필요’는 대화 간 근거가 약한 항목입니다.</div>
+<div class="wrap">
+  <aside>
+    <h1>원스톱 센터</h1>
+    <div class="sub">__TITLE__ · 오프라인 처리 비중이 큰 사건부터</div>
+    <input id="q" type="search" placeholder="사건 검색 (예: 분실)" aria-label="사건 검색">
+    <nav id="list"></nav>
+  </aside>
+  <main id="main"></main>
+</div>
+<script>
+const DATA = __DATA__;
+let cur = 0, cond = null;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const pct = (x) => Math.round(x * 100) + "%";
+
+function renderList() {
+  const q = $("#q").value.trim();
+  $("#list").innerHTML = DATA.map((c, i) => [c, i]).filter(([c]) => !q || c["사건"].includes(q))
+    .map(([c, i]) => `<button class="case" data-i="${i}" aria-current="${i === cur}">${esc(c["사건"])}<small>${c["대화수"]}건</small></button>`).join("")
+    || '<div class="empty">검색 결과가 없습니다.</div>';
+}
+
+function docsFor(c) {
+  const common = c["조건"].find((x) => x["조건"] === "공통");
+  const picked = cond ? c["조건"].find((x) => x["조건"] === cond) : null;
+  const rows = [];
+  for (const grp of [common, picked]) if (grp) for (const d of grp["서류"]) rows.push({...d, 조건: grp["조건"]});
+  return rows;
+}
+
+function render() {
+  const c = DATA[cur];
+  if (!c) { $("#main").innerHTML = '<p class="empty">표시할 사건이 없습니다. 라벨 수나 --min-n 값을 확인하세요.</p>'; return; }
+  const conds = c["조건"].filter((x) => x["조건"] !== "공통");
+  if (cond && !conds.some((x) => x["조건"] === cond)) cond = null;
+  const docs = docsFor(c);
+  const list = (arr, fmt) => arr.length ? `<ul class="plain">${arr.map(fmt).join("")}</ul>` : '<p class="empty">대화에서 언급되지 않았습니다.</p>';
+  $("#main").innerHTML = `
+    <div class="head"><h2>${esc(c["사건"])}</h2>
+      <div class="badges"><span class="badge">상담 대화 ${c["대화수"]}건 기반</span>
+        <span class="badge">오프라인 처리 ${pct(c["오프라인_비중"])}</span>
+        <span class="badge">앱에 있는데 전화 ${pct(c["탐색개선_비중"])}</span></div></div>
+    <section><h3><span class="num">1</span>지금 당장 할 일</h3>
+      ${list(c["긴급조치"], ([t, n]) => `<li>${esc(t)}<span class="cnt">${n}건</span></li>`)}</section>
+    <section id="sec-cond"><h3><span class="num">2</span>내 상황 고르기</h3>
+      ${conds.length ? `<div class="chips">${[{조건: null}, ...conds].map((x) =>
+        `<button class="chip" data-cond="${x["조건"] ?? ""}" aria-pressed="${cond === x["조건"]}">${x["조건"] ? esc(x["조건"]) + ` <span class="cnt">${x["대화수"]}</span>` : "공통만 보기"}</button>`).join("")}</div>`
+        : '<p class="empty">상황별로 다른 안내가 없었습니다. 아래 서류가 공통입니다.</p>'}</section>
+    <section><h3><span class="num">3</span>필요 서류 체크리스트</h3>
+      ${docs.length ? docs.map((d, i) => `<label class="check"><input type="checkbox" data-doc="${i}">
+        <span>${esc(d["서류"])}${d["조건"] !== "공통" ? `<span class="tag cond">${esc(d["조건"])}</span>` : ""}
+        ${d["검증필요"] ? '<span class="tag warn">검증 필요</span>' : ""}<span class="cnt">${d["대화수"]}건 언급</span></span></label>`).join("")
+        : '<p class="empty">대화에서 서류가 언급되지 않았습니다.</p>'}</section>
+    <section><h3><span class="num">4</span>처리 방법</h3>
+      ${c["채널"].length ? `<div class="chips" style="margin-bottom:10px">${c["채널"].map(([t, n]) => `<span class="badge">${esc(t)} ${n}</span>`).join("")}</div>` : ""}
+      ${c["처리_절차"].length ? `<ol class="plain">${c["처리_절차"].map(([t, n]) => `<li>${esc(t)}<span class="cnt">${n}건</span></li>`).join("")}</ol>` : '<p class="empty">절차 안내가 없었습니다.</p>'}</section>
+    <section><h3><span class="num">5</span>자주 묻는 질문</h3>
+      ${list(c["FAQ"], ([t, n]) => `<li>${esc(t)}<span class="cnt">${n}건</span></li>`)}</section>
+    <section><h3><span class="num">6</span>서류 목록 저장하기</h3>
+      <div class="actions"><button class="btn" id="copy">체크리스트 복사</button><button class="btn ghost" id="print">인쇄·PDF 저장</button></div>
+      <p class="empty" id="copied" role="status"></p></section>
+    <p class="foot">출처 대화: ${c["출처_대화"].map(esc).join(", ")}${c["대화수"] > c["출처_대화"].length ? " 외" : ""}</p>`;
+  renderList();
+}
+
+document.addEventListener("click", (e) => {
+  const caseBtn = e.target.closest(".case");
+  if (caseBtn) { cur = +caseBtn.dataset.i; cond = null; render(); window.scrollTo(0, 0); return; }
+  const chip = e.target.closest(".chip");
+  if (chip) { cond = chip.dataset.cond || null; render(); return; }
+  if (e.target.id === "print") window.print();
+  if (e.target.id === "copy") {
+    const c = DATA[cur];
+    const text = [`[${c["사건"]}] 필요 서류${cond ? ` (${cond})` : ""}`,
+      ...docsFor(c).map((d) => `- ${d["서류"]}${d["검증필요"] ? " (확인 필요)" : ""}`),
+      ...(c["긴급조치"].length ? ["", "먼저 할 일: " + c["긴급조치"].map(([t]) => t).join(", ")] : [])].join("\n");
+    const done = () => { $("#copied").textContent = "복사했습니다. 문자나 메모에 붙여 넣으세요."; };
+    navigator.clipboard ? navigator.clipboard.writeText(text).then(done, () => { $("#copied").textContent = text; }) : ($("#copied").textContent = text);
+  }
+});
+$("#q").addEventListener("input", renderList);
+render();
+</script>
+</body>
+</html>
